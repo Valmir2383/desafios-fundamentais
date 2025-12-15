@@ -1,0 +1,17 @@
+
+
+Mais um desafio concluído na Mentoria Desafios Fundamentais da Formação AWS do Henrylle!
+
+Dessa vez, trabalhamos com shell script para construir nossa primeira rotina de deploy. Além disso, criamos um site estático no S3 para hospedar os assets do projeto em React.
+
+Por fim, também fizemos o deploy do backend no ECS, garantindo a separação da entrega entre o front e o back do nosso projeto.
+
+Bora pro próximo!
+
+Primeiros passos com Shell Script + Amazon Q + ChatGPT
+ Shell Script
+ Criando Site estático + Deploy para o S3
+ Deploy dos assets com ajuste na rota do react
+ Shell Script, S3, AWS CLI
+ Colocar a BIA para rodar na máquina bia-web (Cluster ECS) com os assets sendo entregues no S3.
+ 

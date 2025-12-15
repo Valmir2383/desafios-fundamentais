@@ -1,0 +1,22 @@
+Criando túnel para API ECS via porteiro zona B...
+Porteiro: i-0c0b2c5b599dc37fd
+API ECS: 172.31.13.204:8080
+Porta local: 3002
+
+Após conectar, acesse:
+  API: http://localhost:3002/api/versao
+  Tarefas: http://localhost:3002/api/tarefas
+
+Pressione Ctrl+C para encerrar o túnel
+
+
+Starting session with SessionId: valmir-89dyjb27oi2f82vkezasptgrn4
+Port 3002 opened for sessionId valmir-89dyjb27oi2f82vkezasptgrn4.
+Waiting for connections...
+
+Connection accepted for session [valmir-89dyjb27oi2f82vkezasptgrn4]
+Terminate signal received, exiting.
+
+
+Exiting session with sessionId: valmir-89dyjb27oi2f82vkezasptgrn4.
+

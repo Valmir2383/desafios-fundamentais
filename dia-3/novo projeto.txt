@@ -1,0 +1,67 @@
+Projeto Sugerido: API Containerizada com Infraestrutura como Código
+
+O objetivo é criar uma infraestrutura real de produção para uma API simples, sem fazer nada manualmente pelo console da AWS (o console servirá apenas para visualização/auditoria).
+O Desenho da Solução
+
+    Aplicação: Uma API simples em Python (Flask) ou Node.js que retorna uma mensagem JSON "Hello Cloud".
+
+    Container: A aplicação roda dentro de um container Docker.
+
+    Armazenamento de Imagem: A imagem Docker é armazenada no Amazon ECR (Elastic Container Registry).
+
+    Computação: O container roda no Amazon ECS (Elastic Container Service) ou App Runner (mais simples).
+
+    IaC (Terraform): Toda a infraestrutura (VPC, ECR, ECS, Permissões IAM) é criada via código Terraform.
+
+    CI/CD (GitHub Actions): Quando você faz um git push, o GitHub testa o código, cria a imagem Docker, sobe para a AWS e atualiza o serviço automaticamente.
+
+Passo a Passo para Executar
+Fase 1: O Código e o Container (Local)
+
+    Crie um script simples (ex: app.py).
+
+    Crie um Dockerfile para empacotar essa aplicação.
+
+    Teste rodando na sua máquina: docker build e docker run.
+
+    Meta: Conseguir acessar sua API no localhost:3000.
+
+Fase 2: Infraestrutura com Terraform (IaC)
+
+Esta é a parte mais importante para o Cloud Engineer. Você vai escrever arquivos .tf para criar:
+
+    Provider AWS: Configurar a região (ex: us-east-1).
+
+    ECR Repository: Onde sua imagem Docker ficará guardada.
+
+    ECS Cluster & Task Definition: As regras de memória/CPU do seu container.
+
+    VPC/Networking: (Opcional se usar App Runner, obrigatório se usar ECS Fargate) Criar subnets e Security Groups para liberar a porta 80/443.
+
+Fase 3: Pipeline de CI/CD (GitHub Actions)
+
+No seu repositório do GitHub, crie um arquivo .github/workflows/deploy.yml. Ele deve ter os passos:
+
+    Checkout: Baixar o código.
+
+    Login AWS: Autenticar na AWS (usando AWS Access Keys salvas como Secrets no GitHub).
+
+    Build & Push: Construir a imagem Docker e enviar para o ECR que o Terraform criou.
+
+    Deploy: Forçar o ECS a atualizar o serviço com a nova imagem.
+
+Por que esse projeto brilha?
+
+    Custo Baixo: Se usar o Free Tier (EC2 t2.micro ou limites gratuitos do Fargate/ECR), você gasta centavos ou nada. Lembre-se de destruir tudo com terraform destroy ao final do dia.
+
+    História para contar: Na entrevista, você não dirá "sei usar AWS". Você dirá: "Eu criei um pipeline onde cada commit disparava uma automação que atualizava containers em produção sem downtime."
+
+Desafio Extra (Nível Avançado)
+
+Se quiser algo mais focado em Serverless e Web, pesquise pelo "Cloud Resume Challenge". É um desafio famoso onde você hospeda seu currículo em HTML no S3, usa CloudFront para HTTPS, e um contador de visitas feito com API Gateway + Lambda + DynamoDB, tudo via Terraform/SAM.
+
+O vídeo abaixo é excelente para te guiar na prática de construir um pipeline DevOps completo que conecta todas essas peças (Docker, AWS e Terraform).
+
+Seu Primeiro Projeto Prático DevOps (Docker, AWS, Terraform)
+
+Este vídeo é relevante porque demonstra visualmente o fluxo exato de CI/CD conectando o código local até o deploy na AWS, cobrindo as tecnologias essenciais que descrevi no projeto acima.

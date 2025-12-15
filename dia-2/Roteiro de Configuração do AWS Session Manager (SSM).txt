@@ -1,0 +1,36 @@
+Roteiro de Configuração do AWS Session Manager (SSM)
+
+Este guia resume os passos executados no terminal local (valmir@valmir-Nitro-AN515-45...) usando o perfil formacaoaws e dentro da instância EC2 Ubuntu (i-0cb49676993801093).
+
+1. ⚙️ Pré-requisitos e Correções Iniciais (Terminal Local)
+
+Inicialmente, focamos em resolver os problemas de permissão local (AccessDenied e Unable to locate credentials).
+Ação	Local de Execução	Comando / Procedimento
+Ajustar Credenciais	Local	aws configure (Inserir as chaves de acesso e definir a região padrão como us-east-1).
+Corrigir Permissão IAM	Console da AWS	Anexar a política AdministratorAccess (ou iam:ListRoles) ao usuário IAM fundamentos.
+
+2. 🛡️ Configuração do IAM Role (Permissão da Instância)
+
+A ausência do IAM Role era o principal bloqueio para a autenticação do SSM Agent.
+Ação	Local de Execução	Comando (Para criar e anexar o Perfil)
+Criar e Anexar o Role	Local	aws iam create-role --role-name AmazonSSMInstanceRole --assume-role-policy-document file://ssm-trust-policy.json --profile formacaoaws
+Anexar Política SSM	Local	aws iam attach-role-policy --role-name AmazonSSMInstanceRole --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore --profile formacaoaws
+Criar Perfil de Instância	Local	aws iam create-instance-profile --instance-profile-name AmazonSSMInstanceProfile --profile formacaoaws
+Adicionar Role ao Perfil	Local	aws iam add-role-to-instance-profile --instance-profile-name AmazonSSMInstanceProfile --role-name AmazonSSMInstanceRole --profile formacaoaws
+Anexar à Instância	Local	aws ec2 associate-iam-instance-profile --instance-id i-0cb49676993801093 --iam-instance-profile Name=AmazonSSMInstanceProfile --profile formacaoaws --region us-east-1
+Verificar Anexação	Local	aws ec2 describe-instances --instance-ids i-0cb49676993801093 --query 'Reservations[0].Instances[0].IamInstanceProfile' (Confirma que o ARN está presente).
+
+3. 🖥️ Configuração e Ativação do SSM Agent (Software)
+
+Detectamos que o agente estava instalado via snap mas inativo, ou com conflito de instalação.
+Ação	Local de Execução	Comando
+Instalação/Correção	EC2 Ubuntu	sudo snap install amazon-ssm-agent --classic
+Inicialização do Serviço	EC2 Ubuntu	sudo snap start amazon-ssm-agent
+Validação Final	EC2 Ubuntu	snap services amazon-ssm-agent (Verificar se o status é active).
+
+4. 🚀 Finalização e Conexão (Solução)
+
+O erro TargetNotConnected persistia devido à latência na detecção do Role. A reinicialização resolveu o problema de sincronização.
+Ação	Local de Execução	Comando
+Forçar a Detecção	Local	aws ec2 reboot-instances --instance-ids i-0cb49676993801093 --profile formacaoaws --region us-east-1
+Teste Final	Local	aws ssm start-session --target i-0cb49676993801093 --profile formacaoaws

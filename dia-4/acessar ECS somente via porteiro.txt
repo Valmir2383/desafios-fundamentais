@@ -1,0 +1,41 @@
+acessar ECS somente via porteiro
+
+
+ Para acessar a API do ECS somente através do porteiro, você precisa:
+
+## 1. Remover acesso público da instância ECS
+
+Atualizar Security Group bia-web:
+bash
+# Remover acesso público (0.0.0.0/0) da porta 8080
+aws ec2 revoke-security-group-ingress \
+  --group-id sg-00cf04c6c928f7b5d \
+  --protocol tcp \
+  --port 8080 \
+  --cidr 0.0.0.0/0 \
+  --region us-east-1 \
+  --profile valmir
+
+# Adicionar acesso apenas do porteiro (substitua pelo IP do porteiro)
+aws ec2 authorize-security-group-ingress \
+  --group-id sg-00cf04c6c928f7b5d \
+  --protocol tcp \
+  --port 8080 \
+  --cidr IP_DO_PORTEIRO/32 \
+  --region us-east-1 \
+  --profile valmir
+
+
+## 2. Criar túnel SSH para a API
+
+bash
+# Túnel para API ECS através do porteiro
+ssh -f -N -i "porteiro-bh.pem" -L 8080:172.31.13.204:8080 ec2-user@ec2-54-165-186-61.compute-1.amazonaws.com
+
+
+## 3. Acessar API via túnel
+
+Nova URL local: http://localhost:8080/api/versao
+
+Isso garante que a API só seja acessível através do porteiro, aumentando a segurança da infraestrutura.
+

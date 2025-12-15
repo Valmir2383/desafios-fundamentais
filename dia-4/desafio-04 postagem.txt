@@ -1,0 +1,26 @@
+🚀 Projeto prático em AWS | EC2, Shell Script, RDS e Túneis SSH
+
+Colocando em prática conceitos fundamentais de automação, segurança e conectividade em cloud, desenvolvi um projeto completo utilizando AWS + Shell Script.
+
+🔧 O que foi implementado neste projeto:
+
+✅ Script em Shell para provisionar uma EC2 (porteiro/bastion host) na Zona B (subnet default)
+✅ Script para inicializar a EC2 e criar um túnel SSH para o RDS, expondo a base na porta local 5433
+✅ Inserção manual de registros diretamente na tabela via conexão segura
+✅ Criação de um túnel para a aplicação BIA, acessada pela porta 3002
+✅ Validação dos dados persistidos diretamente no front-end da aplicação
+✅ Script para parar a EC2 do porteiro, aplicando boas práticas de controle de custos
+
+🎯 Principais aprendizados:
+
+Uso de bastion host para acesso seguro a banco de dados
+
+Automação de lifecycle de EC2 com Shell Script
+
+Integração entre RDS, aplicação e túneis SSH
+
+Boas práticas de segurança e operação em AWS
+
+💡 Projeto simples na arquitetura, mas extremamente rico em aprendizado e muito próximo de cenários reais de produção.
+
+#AWS #CloudComputing #DevOps #ShellScript #EC2 #RDS #BastionHost #PostgreSQL #AprendizadoContínuo

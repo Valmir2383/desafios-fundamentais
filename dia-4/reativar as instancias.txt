@@ -1,0 +1,2 @@
+aws ec2 start-instances --instance-ids i-0b458d4726c95efda i-05d46a06194802f13 i-0be78c341ca126274 i-0e6c118aca3c89341 i-07e52e0d2074381bc i-0760f29c854ea5422 --profile valmir --region us-east-1
+
